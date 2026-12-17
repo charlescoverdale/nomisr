@@ -3,8 +3,8 @@
 
 
 nomis_query_util <- function(query, tidy) {
-  api_resp <- httr::GET(paste0(base_url, query))
-  if (http_type(api_resp) != "application/json") {
+  api_resp <- nomis_http_get(paste0(base_url, query), check_status = FALSE)
+  if (httr::http_type(api_resp) != "application/json") {
     stop("Nomis API did not return data in required json format", call. = FALSE)
   }
 
@@ -18,7 +18,7 @@ nomis_query_util <- function(query, tidy) {
     )
   }
 
-  avail_response <- jsonlite::fromJSON(api_resp$url, flatten = TRUE)
+  avail_response <- nomis_parse_json(api_resp)
 
   df <- tibble::as_tibble(avail_response$structure$keyfamilies$keyfamily)
 

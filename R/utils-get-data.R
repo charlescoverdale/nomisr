@@ -4,14 +4,7 @@
 
 
 nomis_get_data_util <- function(query) {
-  api_get <- httr::GET(paste0(base_url, query))
-  if (httr::http_error(api_get)) {
-    paste0(
-      "Nomis API request failed with status ",
-      httr::status_code(api_get)
-    )
-    return(invisible(NULL))
-  }
+  api_get <- nomis_http_get(paste0(base_url, query))
 
   df <- tryCatch(
     {

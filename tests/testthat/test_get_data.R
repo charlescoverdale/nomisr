@@ -3,6 +3,7 @@ context("nomis_get_data")
 
 test_that("nomis_get_data return expected format", {
   skip_on_cran()
+  skip_if_offline("www.nomisweb.co.uk")
 
   z <- nomis_get_data(
     id = "NM_1_1", time = "2021-11",

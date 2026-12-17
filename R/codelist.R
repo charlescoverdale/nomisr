@@ -26,14 +26,17 @@
 #'
 #' @examples
 #' \donttest{
-#' x <- nomis_codelist("NM_1_1", "item")
+#' # Needs the Nomis API: try() keeps a failed request from stopping the examples
+#' try({
+#'   x <- nomis_codelist("NM_1_1", "item")
 #'
 #'
-#' # Searching for codes ending with "london"
-#' y <- nomis_codelist("NM_1_1", "geography", search = "*london")
+#'   # Searching for codes ending with "london"
+#'   y <- nomis_codelist("NM_1_1", "geography", search = "*london")
 #'
 #'
-#' z <- nomis_codelist("NM_161_1", "cause_of_death")
+#'   z <- nomis_codelist("NM_161_1", "cause_of_death")
+#' })
 #' }
 #'
 nomis_codelist <- function(id, concept, search = NULL) {
@@ -50,7 +53,7 @@ nomis_codelist <- function(id, concept, search = NULL) {
     ".def.sdmx.xml", search_query
   )
 
-  df <- tibble::as_tibble(rsdmx::readSDMX(code_query))
+  df <- tibble::as_tibble(nomis_get_sdmx(code_query))
 
   df
 }

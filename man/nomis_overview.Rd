@@ -59,19 +59,22 @@ to be selected too)}
 
 \examples{
 \donttest{
-library(dplyr)
+# Needs the Nomis API: try() keeps a failed request from stopping the examples
+try({
+  library(dplyr)
 
-q <- nomis_overview("NM_1650_1")
+  q <- nomis_overview("NM_1650_1")
 
-q \%>\%
-  tidyr::unnest(name) \%>\%
-  glimpse()
+  q \%>\%
+    tidyr::unnest(name) \%>\%
+    glimpse()
 
-s <- nomis_overview("NM_1650_1", select = c("Units", "Keywords"))
+  s <- nomis_overview("NM_1650_1", select = c("Units", "Keywords"))
 
-s \%>\%
-  tidyr::unnest(name) \%>\%
-  glimpse()
+  s \%>\%
+    tidyr::unnest(name) \%>\%
+    glimpse()
+})
 }
 
 }

@@ -3,6 +3,7 @@ context("nomis_content_type")
 
 test_that("nomis_content_type return expected format", {
   skip_on_cran()
+  skip_if_offline("www.nomisweb.co.uk")
 
   expect_error(nomis_content_type())
 

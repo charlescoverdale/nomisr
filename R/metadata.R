@@ -42,31 +42,34 @@
 #'
 #' @examples
 #' \donttest{
-#' a <- nomis_get_metadata("NM_1_1")
+#' # Needs the Nomis API: try() keeps a failed request from stopping the examples
+#' try({
+#'   a <- nomis_get_metadata("NM_1_1")
 #'
-#' print(a)
+#'   print(a)
 #'
-#' b <- nomis_get_metadata("NM_1_1", "geography")
+#'   b <- nomis_get_metadata("NM_1_1", "geography")
 #'
-#' tibble::glimpse(b)
+#'   tibble::glimpse(b)
 #'
-#' # returns all types of geography
-#' c <- nomis_get_metadata("NM_1_1", "geography", "TYPE")
+#'   # returns all types of geography
+#'   c <- nomis_get_metadata("NM_1_1", "geography", "TYPE")
 #'
-#' tibble::glimpse(c)
+#'   tibble::glimpse(c)
 #'
-#' # returns geography types available within Wigan
-#' d <- nomis_get_metadata("NM_1_1", "geography", "1879048226")
+#'   # returns geography types available within Wigan
+#'   d <- nomis_get_metadata("NM_1_1", "geography", "1879048226")
 #'
-#' tibble::glimpse(d)
+#'   tibble::glimpse(d)
 #'
-#' e <- nomis_get_metadata("NM_1_1", "item", geography = 1879048226, sex = 5)
+#'   e <- nomis_get_metadata("NM_1_1", "item", geography = 1879048226, sex = 5)
 #'
-#' print(e)
+#'   print(e)
 #'
-#' f <- nomis_get_metadata("NM_1_1", "item", search = "*married*")
+#'   f <- nomis_get_metadata("NM_1_1", "item", search = "*married*")
 #'
-#' tibble::glimpse(f)
+#'   tibble::glimpse(f)
+#' })
 #' }
 #'
 nomis_get_metadata <- function(id, concept = NULL, type = NULL, search = NULL,
@@ -128,7 +131,7 @@ nomis_get_metadata <- function(id, concept = NULL, type = NULL, search = NULL,
 
     dots_query <- paste0(dots_list, collapse = "")
 
-    df <- tibble::as_tibble(rsdmx::readSDMX(
+    df <- tibble::as_tibble(nomis_get_sdmx(
       paste0(
         base_url, id, "/", concept,
         type_query, "/def.sdmx.xml?",

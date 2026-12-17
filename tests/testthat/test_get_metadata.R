@@ -3,6 +3,7 @@ context("nomis_get_metadata")
 
 test_that("nomis_get_metadata return expected format", {
   skip_on_cran()
+  skip_if_offline("www.nomisweb.co.uk")
 
   expect_error(nomis_get_metadata(), "The dataset ID must be specified.")
 

@@ -55,19 +55,22 @@
 #'
 #' @examples
 #' \donttest{
-#' library(dplyr)
+#' # Needs the Nomis API: try() keeps a failed request from stopping the examples
+#' try({
+#'   library(dplyr)
 #'
-#' q <- nomis_overview("NM_1650_1")
+#'   q <- nomis_overview("NM_1650_1")
 #'
-#' q %>%
-#'   tidyr::unnest(name) %>%
-#'   glimpse()
+#'   q %>%
+#'     tidyr::unnest(name) %>%
+#'     glimpse()
 #'
-#' s <- nomis_overview("NM_1650_1", select = c("Units", "Keywords"))
+#'   s <- nomis_overview("NM_1650_1", select = c("Units", "Keywords"))
 #'
-#' s %>%
-#'   tidyr::unnest(name) %>%
-#'   glimpse()
+#'   s %>%
+#'     tidyr::unnest(name) %>%
+#'     glimpse()
+#' })
 #' }
 #'
 nomis_overview <- function(id, select = NULL) {
@@ -84,7 +87,7 @@ nomis_overview <- function(id, select = NULL) {
 
   query <- paste0(base_url, id, ".overview.json", select_query)
 
-  s <- jsonlite::fromJSON(query, flatten = TRUE)
+  s <- nomis_get_json(query)
 
   df <- tibble::enframe(s$overview)
 

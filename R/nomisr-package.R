@@ -13,8 +13,7 @@
 #' The full API documentation and optional registration for an API key is
 #' available at \url{https://www.nomisweb.co.uk/api/v01/help}.
 #'
-#' @docType package
-#' @name nomisr
+#' @keywords internal
 #' @importFrom jsonlite fromJSON
 #' @importFrom tibble as_tibble enframe
 #' @importFrom httr http_type GET http_error status_code content
@@ -23,8 +22,8 @@
 #' @importFrom rsdmx readSDMX
 #' @importFrom rlang list2
 #' @importFrom snakecase to_snake_case to_any_case
-#' @aliases NULL nomisr-package
-NULL
+#' @aliases nomisr-package
+"_PACKAGE"
 
 # Checking for API key on package load
 .onLoad <- function(libname, pkgname) {

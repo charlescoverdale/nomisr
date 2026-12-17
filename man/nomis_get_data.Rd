@@ -160,44 +160,47 @@ data published.
 }
 \examples{
 \donttest{
+# Needs the Nomis API: try() keeps a failed request from stopping the examples
+try({
 
-# Return data on Jobseekers Allowance for each country in the UK
-jobseekers_country <- nomis_get_data(
-  id = "NM_1_1", time = "latest",
-  geography = "TYPE499",
-  measures = c(20100, 20201), sex = 5
-)
-
-# Return data on Jobseekers Allowance for Wigan
-jobseekers_wigan <- nomis_get_data(
-  id = "NM_1_1", time = "latest",
-  geography = "1879048226",
-  measures = c(20100, 20201), sex = "5"
-)
-
-# annual population survey - regional - employment by occupation
-emp_by_occupation <- nomis_get_data(
-  id = "NM_168_1", time = "latest",
-  geography = "2013265925", sex = "0",
-  select = c(
-    "geography_code",
-    "C_OCCPUK11H_0_NAME", "obs_vAlUE"
+  # Return data on Jobseekers Allowance for each country in the UK
+  jobseekers_country <- nomis_get_data(
+    id = "NM_1_1", time = "latest",
+    geography = "TYPE499",
+    measures = c(20100, 20201), sex = 5
   )
-)
 
-# Deaths in 2016 and 2015 by three specified causes,
-# identified with nomis_get_metadata()
-death <- nomis_get_data("NM_161_1",
-  date = c("2016", "2015"),
-  geography = "TYPE480",
-  cause_of_death = c(10300, 102088, 270)
-)
+  # Return data on Jobseekers Allowance for Wigan
+  jobseekers_wigan <- nomis_get_data(
+    id = "NM_1_1", time = "latest",
+    geography = "1879048226",
+    measures = c(20100, 20201), sex = "5"
+  )
 
-# All causes of death in London in 2016
-london_death <- nomis_get_data("NM_161_1",
-  date = c("2016"),
-  geography = "2013265927", sex = 1, age = 0
-)
+  # annual population survey - regional - employment by occupation
+  emp_by_occupation <- nomis_get_data(
+    id = "NM_168_1", time = "latest",
+    geography = "2013265925", sex = "0",
+    select = c(
+      "geography_code",
+      "C_OCCPUK11H_0_NAME", "obs_vAlUE"
+    )
+  )
+
+  # Deaths in 2016 and 2015 by three specified causes,
+  # identified with nomis_get_metadata()
+  death <- nomis_get_data("NM_161_1",
+    date = c("2016", "2015"),
+    geography = "TYPE480",
+    cause_of_death = c(10300, 102088, 270)
+  )
+
+  # All causes of death in London in 2016
+  london_death <- nomis_get_data("NM_161_1",
+    date = c("2016"),
+    geography = "2013265927", sex = 1, age = 0
+  )
+})
 }
 \dontrun{
 # Results in an error because `measure` is mistaken for `measures`

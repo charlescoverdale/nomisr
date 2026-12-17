@@ -7,14 +7,14 @@
 
 [![License:
 MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-[![CRAN_Status_Badge](https://www.r-pkg.org/badges/version/nomisr)](https://cran.r-project.org/package=nomisr)
+[![CRAN_Status_Badge](https://www.r-pkg.org/badges/version/nomisr)](https://CRAN.R-project.org/package=nomisr)
 [![GitHub
 tag](https://img.shields.io/github/tag/ropensci/nomisr.svg)](https://github.com/ropensci/nomisr)
-[![](https://cranlogs.r-pkg.org/badges/grand-total/nomisr)](https://cran.r-project.org/package=nomisr)
+[![](https://cranlogs.r-pkg.org/badges/grand-total/nomisr)](https://CRAN.R-project.org/package=nomisr)
 [![R build
 status](https://github.com/ropensci/nomisr/workflows/R-CMD-check/badge.svg)](https://github.com/ropensci/nomisr/actions)
 [![Coverage
-Status](https://img.shields.io/codecov/c/github/ropensci/nomisr/master.svg)](https://codecov.io/github/ropensci/nomisr?branch=master)
+Status](https://img.shields.io/codecov/c/github/ropensci/nomisr/master.svg)](https://app.codecov.io/github/ropensci/nomisr?branch=master)
 [![ropensci](https://badges.ropensci.org/190_status.svg)](https://github.com/ropensci/software-review/issues/190)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.1157908.svg)](https://doi.org/10.5281/zenodo.1157908)
 [![DOI](https://joss.theoj.org/papers/10.21105/joss.00859/status.svg)](https://doi.org/10.21105/joss.00859)
@@ -29,7 +29,7 @@ the Office for National Statistics by the University of Durham.
 The `nomisr` package provides functions to find what data is available,
 the variables and query options for different datasets and a function
 for downloading data. `nomisr` returns data in
-[`tibble`](https://cran.r-project.org/package=tibble) format. Most of
+[`tibble`](https://CRAN.R-project.org/package=tibble) format. Most of
 the data available through `nomisr` is based around statistical
 geographies, with a handful of exceptions.
 
@@ -64,7 +64,7 @@ than simply downloading all available data, is useful to avoid
 overwhelming the rate limits of the API.
 
 There are `nomisr` vignette
-[introduction](https://docs.evanodell.com/nomisr/articles/introduction.html)
+[introduction](https://docs.ropensci.org/nomisr/articles/introduction.html)
 has details on all available functions and basic demonstrations of their
 use.
 
@@ -174,7 +174,7 @@ limits to the amount of data that can be retrieved within a certain
 period of time, although those are not published. For more details, see
 the [full API documentation](https://www.nomisweb.co.uk/api/v01/help)
 from Nomis. Full package documentation is available at
-[docs.evanodell.com/nomisr](https://docs.evanodell.com/nomisr).
+[docs.ropensci.org/nomisr](https://docs.ropensci.org/nomisr/).
 
 ## Meta
 

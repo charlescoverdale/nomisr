@@ -4,6 +4,7 @@ context("nomis_overview")
 
 test_that("nomis_overview return expected format", {
   skip_on_cran()
+  skip_if_offline("www.nomisweb.co.uk")
 
   q <- nomis_overview("NM_1650_1")
   expect_length(q, 2)

@@ -4,6 +4,7 @@ context("nomis_data_info")
 
 test_that("nomis_data_info return expected format", {
   skip_on_cran()
+  skip_if_offline("www.nomisweb.co.uk")
 
   x <- nomis_data_info()
 

@@ -45,17 +45,20 @@ beginning and/or end of each search string.
 }
 \examples{
 \donttest{
-x <- nomis_search(name = "*seekers*")
+# Needs the Nomis API: try() keeps a failed request from stopping the examples
+try({
+  x <- nomis_search(name = "*seekers*")
 
-y <- nomis_search(keywords = "Claimants")
+  y <- nomis_search(keywords = "Claimants")
 
-# Return metadata of all datasets with content_type "sources".
-a <- nomis_search(content_type = "sources")
+  # Return metadata of all datasets with content_type "sources".
+  a <- nomis_search(content_type = "sources")
 
 
-# Return metadata of all datasets with content_type "sources" and
-# source ID "acses"
-b <- nomis_search(content_type = "sources-acses")
+  # Return metadata of all datasets with content_type "sources" and
+  # source ID "acses"
+  b <- nomis_search(content_type = "sources-acses")
+})
 }
 
 }

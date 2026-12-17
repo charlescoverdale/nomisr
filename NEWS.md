@@ -1,4 +1,21 @@
+# nomisr 0.4.8
 
+* New maintainer: Charles Coverdale takes over from Evan Odell, who remains an
+  author.
+
+* Every request to the Nomis API now goes through one helper with a timeout
+  (60 seconds by default, set with `options(nomisr.timeout = )`). A connection failure or HTTP error now stops with an informative
+  message instead of a parser error further down. Previously
+  `nomis_get_data()` ignored HTTP errors and failed with
+  "missing value where TRUE/FALSE needed".
+
+* `nomis_data_info()` and `nomis_search()` parse the response they already
+  downloaded instead of requesting the same URL a second time.
+
+* Examples that call the API are wrapped in `try()`, and tests skip when
+  www.nomisweb.co.uk cannot be reached, so checks no longer fail when the
+  API is unavailable (the reason the package was archived on CRAN in July
+  2025).
 
 # nomisr 0.4.7
 

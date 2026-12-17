@@ -30,14 +30,17 @@ Note that some codelists, particularly geography, can be very large.
 }
 \examples{
 \donttest{
-x <- nomis_codelist("NM_1_1", "item")
+# Needs the Nomis API: try() keeps a failed request from stopping the examples
+try({
+  x <- nomis_codelist("NM_1_1", "item")
 
 
-# Searching for codes ending with "london"
-y <- nomis_codelist("NM_1_1", "geography", search = "*london")
+  # Searching for codes ending with "london"
+  y <- nomis_codelist("NM_1_1", "geography", search = "*london")
 
 
-z <- nomis_codelist("NM_161_1", "cause_of_death")
+  z <- nomis_codelist("NM_161_1", "cause_of_death")
+})
 }
 
 }

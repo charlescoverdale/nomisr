@@ -18,16 +18,19 @@
 #'
 #' @examples
 #' \donttest{
+#' # Needs the Nomis API: try() keeps a failed request from stopping the examples
+#' try({
 #'
-#' # Get info on all datasets
-#' x <- nomis_data_info()
+#'   # Get info on all datasets
+#'   x <- nomis_data_info()
 #'
-#' tibble::glimpse(x)
+#'   tibble::glimpse(x)
 #'
-#' # Get info on a particular dataset
-#' y <- nomis_data_info("NM_1658_1")
+#'   # Get info on a particular dataset
+#'   y <- nomis_data_info("NM_1658_1")
 #'
-#' tibble::glimpse(y)
+#'   tibble::glimpse(y)
+#' })
 #' }
 #'
 nomis_data_info <- function(id, tidy = FALSE) {

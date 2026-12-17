@@ -37,7 +37,7 @@ head(x)
 
 `nomis_data_info()` can also be used to query metadata from a specific dataset, using its ID. The example below uses the "LC4408EW - Tenure by number of persons per bedroom in household by household type" dataset from the 2011 census, which has the ID "NM_893_1". 
 
-```{r specific-dataset, echo=TRUE}
+```{r specific-dataset, eval=FALSE}
 library(nomisr)
 y <- nomis_data_info("NM_893_1")
 

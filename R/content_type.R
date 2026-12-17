@@ -20,13 +20,16 @@
 #'
 #' @examples
 #' \donttest{
-#' a <- nomis_content_type("sources")
+#' # Needs the Nomis API: try() keeps a failed request from stopping the examples
+#' try({
+#'   a <- nomis_content_type("sources")
 #'
-#' tibble::glimpse(a)
+#'   tibble::glimpse(a)
 #'
-#' b <- nomis_content_type("sources", id = "census")
+#'   b <- nomis_content_type("sources", id = "census")
 #'
-#' tibble::glimpse(b)
+#'   tibble::glimpse(b)
+#' })
 #' }
 #'
 nomis_content_type <- function(content_type, id = NULL) {
@@ -42,7 +45,7 @@ nomis_content_type <- function(content_type, id = NULL) {
 
   content_query <- paste0(content_url, content_type, id_query, ".json")
 
-  content_query2 <- jsonlite::fromJSON(content_query, flatten = TRUE)
+  content_query2 <- nomis_get_json(content_query)
 
   df <- tibble::as_tibble(data.frame(content_query2$contenttype$item))
 

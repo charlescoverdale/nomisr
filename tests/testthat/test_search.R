@@ -3,6 +3,7 @@ context("nomis_search")
 
 test_that("nomis_search return expected format", {
   skip_on_cran()
+  skip_if_offline("www.nomisweb.co.uk")
 
   y <- nomis_search(keywords = "Claimants")
   expect_length(y, 14)
